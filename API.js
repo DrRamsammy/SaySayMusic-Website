@@ -1,3 +1,4 @@
+import { singalongApi } from "./SingalongAPI.mjs";
 /**
  * saysay-platform-api — FULL WORKER (SAFE API MATURITY REBUILD v2)
  *
@@ -4902,6 +4903,8 @@ async function apiAdminSyncR2(request, env) {
 export default {
   async fetch(request, env, ctx) {
     try {
+      if (new URL(request.url).pathname.startsWith("/api/singalong/")) return await singalongApi(request, env, { withCors, getSessionUser, guessAudioContentType });
+
       if (request.method === "OPTIONS") return handleOptions(request);
 
       await ensureSchema(env);
