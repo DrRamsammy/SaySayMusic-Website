@@ -5194,7 +5194,7 @@ function buildHtml() {
 "</script>",
 "<div id=\"contactBox\" class=\"ss-contact-box\" hidden>",
 "  <div class=\"ss-contact-title\">Contact SaySay Music</div>",
-"  <div class=\"ss-contact-row\"><span>Email:</span> <a href=\"mailto:support@saysaymusic.com\">@support@saysaymusic.com</a></div>",
+"  <div class=\"ss-contact-row\"><span>Email:</span> <a href=\"mailto:support@saysaymusic.com\">support@saysaymusic.com</a></div>",
 "  <div class=\"ss-contact-row\"><span>Phone:</span> <a href=\"tel:+17863956025\">786-395-6025</a></div>",
 "  <div class=\"ss-contact-close\"><button class=\"btn\" onclick=\"toggleContactBox()\">Close</button></div>",
 "</div>",
