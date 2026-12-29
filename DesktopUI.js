@@ -2,6 +2,7 @@ import desktopApp from "./PolishedUI.js";
 import mobileApp from "./PolishedUI.js";
 import lyricsBook from "./LyricsBook.js";
 import freeSong from "./FreeSong.js";
+import { singalongPage } from "./SingalongUI.mjs";
 
 const DESKTOP_CSS = String.raw`
 @media (min-width:981px){
@@ -144,6 +145,18 @@ function isMobileRequest(request){
 export default {async fetch(request,env,ctx){
  const pathname=new URL(request.url).pathname;
  if(pathname==='/studio/lyrics-book')return lyricsBook.fetch(request);
+ if (request.method === "GET" && pathname === "/studio/free-song") {
+  try {
+   const response = await fetch("https://stream.saysaymusic.com/api/singalong/current");
+   if (response.ok) return singalongPage(true);
+  } catch (error) { console.error("Sing-along service check failed", error); }
+ }
+ if (request.method === "GET" && (pathname === "/free-song" || pathname === "/free-song/")) {
+  try {
+   const response = await fetch("https://stream.saysaymusic.com/api/singalong/current");
+   if (response.ok && (await response.json()).song) return singalongPage(false);
+  } catch (error) { console.error("Sing-along lookup failed", error); }
+ }
  if(pathname==='/free-song'||pathname==='/free-song/'||pathname==='/free-song-cover.jpg'||pathname==='/studio/free-song')return freeSong.fetch(request);
  const mobile=isMobileRequest(request);
  const response=await (mobile?mobileApp:desktopApp).fetch(request,env,ctx);
